@@ -1,0 +1,18 @@
+# ENV
+.idea/
+.vscode/
+.DS_Store
+# cargo
+target/
+Cargo.lock
+# cmake
+CMakeCache.txt
+CMakeFiles/
+Makefile
+cmake-build-debug/
+cmake_install.cmake
+# npm
+node_modules/
+build/
+dist/
+.env
