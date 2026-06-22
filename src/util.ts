@@ -1,3 +1,4 @@
+import { execFile } from 'node:child_process';
 import { join } from 'node:path';
 import { homedir, platform } from 'node:os';
 
@@ -70,4 +71,58 @@ export function evalExpression(expr: string): number {
         throw new Error(`expression did not evaluate to a finite number: ${expr}`);
     }
     return result;
+}
+
+export type ScriptType = 'shell' | 'python';
+
+export function pythonCommand(pythonBin: string, script: string, isScriptFile: boolean) {
+    const pythonArgs = isScriptFile ? [script] : ['-c', script];
+    if (pythonBin.trim()) {
+        const [file, ...args] = splitCommand(pythonBin.trim());
+        return { file, args: [...args, ...pythonArgs] };
+    }
+    return { file: '/usr/bin/env', args: ['python', ...pythonArgs] };
+}
+
+export function shellCommand(script: string, isScriptFile: boolean) {
+    return { file: '/bin/sh', args: isScriptFile ? [script] : ['-c', script] };
+}
+
+export function execCommand(file: string, args: string[]): Promise<string> {
+    return new Promise((resolve) => {
+        execFile(file, args, { timeout: 30000, env: execEnv() }, (error, stdout, stderr) => {
+            if (error) {
+                resolve(stderr || error.message);
+                return;
+            }
+            resolve(stdout);
+        });
+    });
+}
+
+export function execEnv(): NodeJS.ProcessEnv {
+    const home = homedir();
+    const pathParts = [
+        process.env.PATH ?? '',
+        `${home}/.pyenv/shims`,
+        `${home}/.local/bin`,
+        `${home}/miniconda3/bin`,
+        `${home}/anaconda3/bin`,
+        '/opt/homebrew/bin',
+        '/usr/local/bin',
+        '/usr/bin',
+        '/bin',
+        '/usr/sbin',
+        '/sbin',
+    ].filter(Boolean);
+
+    return {
+        ...process.env,
+        PATH: Array.from(new Set(pathParts.join(':').split(':').filter(Boolean))).join(':'),
+    };
+}
+
+export function splitCommand(command: string): string[] {
+    const matches = command.match(/(?:[^\s"']+|"[^"]*"|'[^']*')+/g) ?? [];
+    return matches.map((part) => part.replace(/^(['"])(.*)\1$/, '$2'));
 }

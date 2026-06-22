@@ -1,5 +1,6 @@
 import { CallHttpAuthenticationRequest, Context } from '@yaakapp/api';
 import { AuthenticationPlugin } from '@yaakapp/api/lib/plugins/AuthenticationPlugin';
+import { hideUnlessBehavior } from './yaak';
 
 type AuthBehavior = 'header' | 'query_parameter';
 
@@ -72,9 +73,3 @@ export const authPlugin: AuthenticationPlugin = {
         };
     },
 };
-
-function hideUnlessBehavior(behavior: AuthBehavior) {
-    return (_ctx: Context, args: { values: Record<string, unknown> }) => ({
-        hidden: args.values.behavior !== behavior,
-    });
-}
