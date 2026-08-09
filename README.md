@@ -3,8 +3,9 @@
 ```shell
 bun install -g @yaakapp/cli
 
-yaakcli genarate
+yaakcli generate
 
 cd yaak-best
 
+yaakcli build
 ```

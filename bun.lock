@@ -9,7 +9,7 @@
       },
       "devDependencies": {
         "@types/node": "^20.14.9",
-        "@yaakapp/cli": "^0.3.1",
+        "@yaakapp/cli": "^v0.7.1",
         "prettier": "^3.8.4",
         "typescript": "^5.5.2",
         "vitest": "^3.0.5",
@@ -139,17 +139,19 @@
 
     "@yaakapp/api": ["@yaakapp/api@0.8.3", "", { "dependencies": { "@types/node": "^24.0.13" } }, "sha512-fz7kXLVEt8DV1iNVjBnMiG/Xcxug+6NpIymxd/h7TTXz4C3SykBK3k2WAW0GiCGZ4GCZpGCPuhqqn045TylqfQ=="],
 
-    "@yaakapp/cli": ["@yaakapp/cli@0.3.1", "https://registry.npmmirror.com/@yaakapp/cli/-/cli-0.3.1.tgz", { "optionalDependencies": { "@yaakapp/cli-darwin-arm64": "0.3.1", "@yaakapp/cli-darwin-x64": "0.3.1", "@yaakapp/cli-linux-arm64": "0.3.1", "@yaakapp/cli-linux-x64": "0.3.1", "@yaakapp/cli-win32-x64": "0.3.1" }, "bin": { "yaakcli": "bin/cli.js" } }, "sha512-aepS+5qe0FKFxLLUQHiYwozIyVRhCu8VmHreu9LIrtod3Mhp8PR+E14x7hAbzU6SixU7w01fhvklEr86QS7CVg=="],
+    "@yaakapp/cli": ["@yaakapp/cli@0.7.1", "", { "optionalDependencies": { "@yaakapp/cli-darwin-arm64": "0.7.1", "@yaakapp/cli-darwin-x64": "0.7.1", "@yaakapp/cli-linux-arm64": "0.7.1", "@yaakapp/cli-linux-x64": "0.7.1", "@yaakapp/cli-win32-arm64": "0.7.1", "@yaakapp/cli-win32-x64": "0.7.1" }, "bin": { "yaak": "bin/cli.js", "yaakcli": "bin/cli.js" } }, "sha512-11oujLb45tz631RntCANJmSEZ2+s0XKil4bGwQ8ZnnAn5ZmJmCy1gGdIAGc7Q78UtghE++fdLJ+GViDdfXCMUQ=="],
 
-    "@yaakapp/cli-darwin-arm64": ["@yaakapp/cli-darwin-arm64@0.3.1", "https://registry.npmmirror.com/@yaakapp/cli-darwin-arm64/-/cli-darwin-arm64-0.3.1.tgz", { "os": "darwin" }, "sha512-0ee0sLQn7v20t3usvMDvT7aV0c/Me2R3y9fOR+eEpUzCKSxRdC8okYjrkAntPiBZgEEFSjsWzoLx5e5sTM5u3w=="],
+    "@yaakapp/cli-darwin-arm64": ["@yaakapp/cli-darwin-arm64@0.7.1", "", { "os": "darwin", "cpu": "arm64" }, "sha512-+g1SMj169DUQZ78QyDfJGSUx4gwZD4nYpM1qJEE+ciHGbVu6lA0v1tBJyHlDJRXqusBUP6wNiHb6NEZaVze71A=="],
 
-    "@yaakapp/cli-darwin-x64": ["@yaakapp/cli-darwin-x64@0.3.1", "https://registry.npmmirror.com/@yaakapp/cli-darwin-x64/-/cli-darwin-x64-0.3.1.tgz", { "os": "darwin" }, "sha512-uckzTeUVAMMuyTOEOcUq+1pRIJ3/yno42BtgHFg1ocwvdQM2TR5slLxet2Hc3VOUQjC1SDh6Wucdcbc8rWpVww=="],
+    "@yaakapp/cli-darwin-x64": ["@yaakapp/cli-darwin-x64@0.7.1", "", { "os": "darwin", "cpu": "x64" }, "sha512-7Oba36v5qpnruhSeVYlAOUC9xBDTJ7N/NOhpc/Z6fxpbU2j2J8b1bXDo+IgiI/3GUqInPxqNBHVwajFdvs+OdA=="],
 
-    "@yaakapp/cli-linux-arm64": ["@yaakapp/cli-linux-arm64@0.3.1", "https://registry.npmmirror.com/@yaakapp/cli-linux-arm64/-/cli-linux-arm64-0.3.1.tgz", { "os": "linux", "cpu": "arm64" }, "sha512-yZK2Hqpc0RxIF/ebQB3pWMdvmZqwSEDYMr6KUwEXQsNPjqr/JJ4D5AB9xrzKTaI7cBjrj/NnwkdF2xXwx2ueSg=="],
+    "@yaakapp/cli-linux-arm64": ["@yaakapp/cli-linux-arm64@0.7.1", "", { "os": "linux", "cpu": "arm64" }, "sha512-Pvcalx5NWRUjxtqK0fnWQUWKHIky8li60Utp6nLw6Y8pC6WOx1EC5sKsQxXhUAOCRwxf/VKzH1QvgOUd0ZT/oQ=="],
 
-    "@yaakapp/cli-linux-x64": ["@yaakapp/cli-linux-x64@0.3.1", "https://registry.npmmirror.com/@yaakapp/cli-linux-x64/-/cli-linux-x64-0.3.1.tgz", { "os": "linux", "cpu": "x64" }, "sha512-4+69irja9S59Xfx8Z7faBh4YzQ78ZuhccfNiqstEzszv+brlcK1TVmKwABUVh9nAM81mOJba03QmwYSJ8W4Tew=="],
+    "@yaakapp/cli-linux-x64": ["@yaakapp/cli-linux-x64@0.7.1", "", { "os": "linux", "cpu": "x64" }, "sha512-JGfHL+FY5Do0tUNOkr7OEcnbrjVWMNsGwseENraLDYF9EqRuLXyx8A1ZFfhoAQRbujd31+oB/ovmaVAVhOC9Pg=="],
 
-    "@yaakapp/cli-win32-x64": ["@yaakapp/cli-win32-x64@0.3.1", "https://registry.npmmirror.com/@yaakapp/cli-win32-x64/-/cli-win32-x64-0.3.1.tgz", { "os": "win32" }, "sha512-cgwO3vANiIXBWB6D6e/gIDDHR+0x37zkIFo83AWL0+xW/+NQMk4y0wiuChmlHLd1YAkU4oietND/WF+l4MOrSA=="],
+    "@yaakapp/cli-win32-arm64": ["@yaakapp/cli-win32-arm64@0.7.1", "", { "os": "win32", "cpu": "arm64" }, "sha512-fqW+FP6OkwPWB/9yrv3gSMalbWuXNRYvflsqg33TZHiFjKpdIhA0rYPg5LtIYbQKnthD9PHfuOARbd9JZzh0sg=="],
+
+    "@yaakapp/cli-win32-x64": ["@yaakapp/cli-win32-x64@0.7.1", "", { "os": "win32", "cpu": "x64" }, "sha512-pcsU58LurHbCsmtbUctlYTRl0AiDze6u0k5pfCYBIoWRKgFQK5JoImRbnxiUQluXaA4OBZHGKcettvN3ox31Bw=="],
 
     "assertion-error": ["assertion-error@2.0.1", "https://registry.npmmirror.com/assertion-error/-/assertion-error-2.0.1.tgz", {}, "sha512-Izi8RQcffqCeNVgFigKli1ssklIbpHnCYc6AknXGYoB6grJqyeby7jv12JUQgmTAnIDnbck1uxksT4dzN3PWBA=="],
 

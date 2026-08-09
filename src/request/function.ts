@@ -71,7 +71,7 @@ export const requestFunctions: TemplateFunctionPlugin[] = [
         },
     },
     {
-        name: 'req.query_args_str',
+        name: 'req.query_args_join',
         description: "join the request's query args, e.g. k1=v1&k2=v2",
         args: [
             {
@@ -92,6 +92,7 @@ export const requestFunctions: TemplateFunctionPlugin[] = [
                 type: 'checkbox',
                 name: 'sort',
                 label: 'Sort by key',
+                defaultValue: 'true',
             },
             {
                 type: 'text',
@@ -99,6 +100,7 @@ export const requestFunctions: TemplateFunctionPlugin[] = [
                 label: 'Exclude args (comma-separated)',
                 placeholder: 'e.g. sign,token',
                 optional: true,
+                defaultValue: 'sign',
             },
         ],
         onRender: async (ctx: Context, args: CallTemplateFunctionArgs): Promise<string> => {
